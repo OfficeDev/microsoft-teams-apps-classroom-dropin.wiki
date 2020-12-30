@@ -5,8 +5,11 @@ In **Classroom Drop-in**, System leaders can find classrooms and add themselves 
 They can also assign others (substitute teachers, evaluators etc.) to a class for a short period, as needed.
 
 [[/Images/DropInWelcome.png|DropInWelcome]]
+
 [[/Images/SelectSchool.png|SelectSchool]]
+
 [[/Images/DropInSetting.png|DropInSetting]]
+
 [[/Images/DropInChatNotification.png|DropInChatNotification]]
 
 While the app comes with several innovative features, we hope it is easy for you to extend, enhance and adapt it for your needs since this is built using our low-code Power Platform. The app has several configuration settings that can be leveraged to customize the solution without any code changes.
