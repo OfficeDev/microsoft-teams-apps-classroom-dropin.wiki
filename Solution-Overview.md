@@ -1,6 +1,3 @@
-
-#Solution overview
-
 Classroom Drop-in App Template is created using the Power Apps platform which leverages services such as Power Apps, Power Automate, and connectors such as SharePoint List, Office 365 Users, and Microsoft Teams.
 
 ![DropIn_ArchiModel](/Wiki/Images/DropIn_ArchiModel.png)

@@ -1,6 +1,3 @@
-
-# Troubleshooting
-
 **Generic possible issues**
 
 Below are certain issues that are common to Power Apps app templates:
@@ -19,4 +16,4 @@ Below are certain issues that are common to Power Apps app templates:
 
 **Didn’t find your problem here?**
 
-Please, report the issue  [here]
+<p>Please, report the issue <a href="https://github.com/OfficeDev/microsoft-teams-apps-classroom-dropin/issues/new">here</a></p>

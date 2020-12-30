@@ -1,5 +1,3 @@
-# Deployment guide
-
 Please go through the steps outlined below for a fresh deployment.
 
 **Prerequisites**
@@ -14,7 +12,7 @@ To begin, you will need:
 
 - A valid SharePoint Online license and permission to create lists and store data
 
-- A copy of the Classroom Drop-in app zip [package]
+- A copy of the Classroom Drop-in app zip [package](https://github.com/OfficeDev/microsoft-teams-apps-classroom-dropin/archive/main.zip)
 
 Table below lists the zip packages under /Deployment folder required during application set up:
 

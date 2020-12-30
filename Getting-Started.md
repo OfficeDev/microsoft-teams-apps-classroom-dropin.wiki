@@ -1,5 +1,3 @@
-# Getting started
-
 The Classroom Drop-in applications provide an easy way for System leaders who can find classrooms and add themselves to it with a specified drop-in period. This will add them to corresponding team or class.
 They can also assign others (substitute teachers, evaluators etc.) to a class for a short period, as needed.
 This walkthrough includes:

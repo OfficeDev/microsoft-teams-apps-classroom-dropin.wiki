@@ -1,6 +1,3 @@
-
-# Home
-
 ## Classroom Drop-in App Template
 
 As learning has moved online, system leaders have a hard time monitoring what’s going on in the virtual classroom. They need a way to drop-in and observe how teachers and students are doing.
@@ -13,12 +10,9 @@ They can also assign others (substitute teachers, evaluators etc.) to a class fo
 
 ![SelectSchool](/Wiki/Images/SelectSchool.png)
 
-
 ![DropInSetting](/Wiki/Images/DropInSetting.png)
 
-
 ![DropInChatNotification](/Wiki/Images/DropInChatNotification.png)
-
 
 While the app comes with several innovative features, we hope it is easy for you to extend, enhance and adapt it for your needs since this is built using our low-code Power Platform. The app has several configuration settings that can be leveraged to customize the solution without any code changes.
 
@@ -29,6 +23,3 @@ Here are a few key features:
  - For every drop-in, app sends notification to admin as well dropped-in user.
  - Admin or System Leader can drop-in self or someone else.
  - After specified time of drop-in, the access will get revoked from assigned user and the user will get notification for the same.
- 
-
-

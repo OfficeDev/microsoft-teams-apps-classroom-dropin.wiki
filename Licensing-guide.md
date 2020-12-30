@@ -1,6 +1,4 @@
 
-## Licensing guide
-  
 Customers can get access to Microsoft Power Apps by purchasing standalone licensing or though seeded licensing of Office 365 and Dynamics 365 Applications.  
 Classroom Drop-in app uses HTTP actions for calling various Graph APIs. To achieve this, license which support premium connectors is required.  
 For this application, it is recommended to use "**Power Apps per app"** plan.

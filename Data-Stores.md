@@ -1,12 +1,10 @@
 
-#  Data stores
-
 The app uses the following data stores:
 ## SharePoint Lists
 
 1. **Schools** : This list stores name of all the schools.
 
-|Name of Column|Type|Comment	
+|Name of Column|Type|Comment
 |--|--|--|
 |School | Single line of text | Name of school|                                                                          
 
