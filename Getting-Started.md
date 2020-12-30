@@ -5,6 +5,7 @@ This walkthrough includes:
 2. Classroom Drop-in : Substitute teachers, evaluators
 
 ## Architecture Model
+
 [[/Images/DropIn_ArchiModel.png|DropIn_ArchiModel]]
 
 ## Reference Data
@@ -13,22 +14,34 @@ The application can be tailored by System leaders (Principals, Board directors, 
 It is important that System leaders configure key settings using the Classroom Drop-in App. To configure settings:
 In **Timeslot** SharePoint list, user will have to add default time periods
 Like 1, 2, 3 etc. (hours). Only numeric values will be allowed. Values entered in this list will be shown as default time for drop-in time selection.
+
 [[/Images/DropIn_TimeSlot.png|DropIn_TimeSlot]]
 **Indexing in SharePoint List for better performance**
 Please follow below instructions for Indexing.
 1. Navigate to your SharePoint List (URL looks like
 https://m365edu748418.sharepoint.com/sites/Classroom_DropIn).
 2. Select Schools list and click on List settings (Right hand side of the screen).
+
 [[/Images/DropIn_ListSetting.png|DropIn_ListSetting]]
+
 3. After clicking on List Setting option, it navigates to the setting screen. Scroll down and select "Indexed Columns".
+
 [[/Images/DropIn_ListS_IndxdCol.png|DropIn_ListS_IndxdCol]]
+
 4. New screen will open for Creating Indexes.
+
 [[/Images/DropIn_CreateIndex.png|DropIn_CreateIndex]]
+
 5. Select Primary column (Title) for Indexing and click on Create button.
+
 [[/Images/DropIn_CreateIndex01.png|DropIn_CreateIndex01]]
+
 6. SharePoint will create index for selected column, looks like
+
 [[/Images/DropIn_CreatedIndex.png|DropIn_CreatedIndex]]
+
 7. There are option to create up to 20 indexes for each List.
+
 [[/Images/DropIn_MultiIndexedCol.png|DropIn_MultiIndexedCol]]
 
 For every list, select **Title** column for Indexing.
@@ -37,16 +50,26 @@ For every list, select **Title** column for Indexing.
 To create new classroom drop-in,
 1. Navigate to Classroom Drop-in App.
 2. Click on New Drop-in
+
 [[/Images/DropIn_NewDropIn.png|DropIn_NewDropIn]]
+
 3. Select School for drop-in
+
 [[/Images/DropIn_SelectSchool.png|DropIn_SelectSchool]]
+
 4. Select Team for drop-in
+
 [[/Images/DropIn_SelectTeams.png|DropIn_SelectTeams]]
+
 5. Select drop-in duration (Start and end time) and assigned Teacher
+
 [[/Images/DropIn_Settings.png|DropIn_Settings]]
+
 6. Click on "Schedule drop-in Button"
 7. After click on Drop-in button ,success message and flow notification will be sent to dropped-in teacher.
+
 [[/Images/DropIn_Success_Schedule.png|DropIn_Success_Schedule]]
+
 [[/Images/DropIn_Suc_FlowNtify.png|DropIn_Suc_FlowNtify]]
 
 8. After successful notification, system leaders can message to dropped-in user or go back to the welcome screen of app.
@@ -59,23 +82,39 @@ To create new classroom drop-in,
 1. Navigate to Classroom Drop-in app.
 2. Click on "Scheduled drop-in" button.
 3. All the scheduled drop-in will be listed here.
+
 [[/Images/DropIn_Scheduled.png|DropIn_Scheduled]]
+
 4. To extend drop-in, click on 3 dots at right hand side in the screen and click on "Extend Drop-in".
+
 [[/Images/DropIn_Extend.png|DropIn_Extend]]
+
 5. Enter time and notes if any, then click on "Extend" Button.
+
 [[/Images/DropIn_ExtndSetting.png|DropIn_ExtndSetting]]
+
 6. After click on Extend button, success message and flow notification will be sent to teacher.
+
 [[/Images/DropIn_Suc_Extnd.png|DropIn_Suc_Extnd]]
+
 [[/Images/DropIn_ExtdFlowNotify.png|DropIn_ExtdFlowNotify]]  
+
 7. To delete the drop-in, navigate to Classroom Drop-in App
 8. Click on "Scheduled drop-in"
 9. All the scheduled drop-ins are listed here.
+
 [[/Images/DropIn_Scheduled.png|DropIn_Scheduled]]
+
 10. To delete drop-in, click on 3 dots at right hand side in the screen and click on "End drop-in" option.
+
 [[/Images/DropIn_Delete.png|DropIn_Delete]]
+
 11. After click on End drop-in option, a success floater message is shown to teacher.
+
 [[/Images/DropIn_Delete_Sucess.png|DropIn_Delete_Sucess]]
+
 12. A flow notification is also sent to Teacher and access from the class is revoked.
+
 [[/Images/DropIn_DeleteFlowNotify.png|DropIn_DeleteFlowNotify]]
 
 ## Updating the Applications
@@ -134,6 +173,7 @@ Refer for sample (Download the excel file DropIn_ListData.xlsx. it is available 
 - Upload the **ImportingDatasFlow.zip** package - this is available under /Deployment/Flows.
 - Add a SharePoint connection for the new flow by selecting the Select during import link and completing the form.
 - If you need to create a new SharePoint connection, select Create new in the Import setup pane and follow the instructions as before.
+
 ### Edit the 'ImportingDatas Flow' Power Automate
 - After the import is done, go to My flows and refresh the list of flows.
 - Select the newly imported flow, ImportingDatas Flow
@@ -141,6 +181,7 @@ Refer for sample (Download the excel file DropIn_ListData.xlsx. it is available 
 - Select the trigger "List rows present in a table School" step card.
 - Change the **File** with your data Excel
 - Change the **table** with your data Excel table(schools) name
+
 [[/Images/DropInDeployment35.png|DropInDeployment35]]
 
 Repeat above step for Teams and Permissions List.
@@ -156,10 +197,14 @@ Here is some key information about the translation file
 3. The file contains a sheet which in turn constitutes of translation table.
 4. Each table is made up of 2 key columns i.e. Locale and IsSupported. PowerApps rely on these columns to decide which language to use.
 5. Rest of the columns are labels that are translated.
+
 #### PowerApp translation formulas
 1. All PowerApps manage translation on App start using the Language() function.
+
 [[/Images/Translations1.png|Translations1]]
+
 2. The excel table data sources are then filtered using the language detected.
+
 [[/Images/Translations2.png|Translations2]]
 
 #### Updating the translations
@@ -168,57 +213,82 @@ Some of the translations might not be accurate, as they have been generated usin
 2. And open the ClassroomDropin.xlsx file.
 3. Open the PowerApp (Classroom Drop-in app) where the translation for the label needs to be updated.
 4. Select the component label for which needs to be updated.
+
 [[/Images/Translations3.png|Translations3]]
+
 5. In the image above lblSelectTeam has been selected.
 6. The text property states column name to be updated within the excel file. In this case SelectClassLbl.
 7. Search for SelectClassLbl within the colTranslation table in the excel file.
 8. Update the column value for your locale row.
+
 [[/Images/Translations4.png|Translations4]]
+
 9. Save the file.
 10. Switch to the data sources section of the Classroom Drop-in App.
 11. Remove colTranslation excel data source.
 12. In the data source section search for excel and select Import from Excel.
+
 [[/Images/Translations5.png|Translations5]]
+
 13. Browse and select the excel file you modified.
 14. Once selected, you will be asked to select the table to import the data from.
+
 [[/Images/Translations6.png|Translations6]]
+
 15. Select colTranslation
 16. Press Connect.
 17. New Data source appears.
+
 [[/Images/Translations7.png|Translations7]]
+
 18. Switch to Tree View section.
 19. Click Run on Start to run formulas on App Start and load the labels.
+
 [[/Images/Translations8.png|Translations8]]
+
 20. Save and Publish
 **Note**
 1. Currently excel data source can read first 100 columns from the excel table.
 2. If your translation table exceeds 100 columns, your Power App might not be able to read the column value.
 ## Testing Translations
 Once the translations have been configured, you can validate this by configuring browser language or changing app language within Microsoft Teams client application.
+
 #### Changing Browser Language
 1. Open Microsoft teams within Microsoft Edge.
 2. Navigate to Classroom Drop-in App.
+
 [[/Images/Translations9.png|Translations9]]
+
 3. Click on elipisis(…) on the top right corner of the browser and click on Settings.
 4. Click on Languages on the left-hand side menu.
+
 [[/Images/Translations10.png|Translations10]]
+
 5. Click Add Languages and Select Language of your choice and Click Add.
+
 [[/Images/Translations11.png|Translations11]]
+
 6. Once language has been added, click ellipsis(…) next to the Language.
 7. Select Move on the top.
+
 [[/Images/Translations12.png|Translations12]]
+
 8. Once you see the language on top, click ellipsis(…) next to the Language and select the option to make this the default language in the browser
 9. Restart the browser. It should now be translated to the selected language.
+
 [[/Images/Translations15.png|Translations15]]
 
 #### Change Microsoft teams App language
 To test app translations within Microsoft Teams client app:
 1. Click on your photo on the top right of the Teams application and click settings.
+
 [[/Images/Translations13.png|Translations13]]
 
 2. Under General Settings, change the App language to language of your choice.
 3. Click Save and Restart.
+
 [[/Images/Translations14.png|Translations14]]
 
 4. The App will load in the language selected.
+
 [[/Images/Translations15.png|Translations15]]
