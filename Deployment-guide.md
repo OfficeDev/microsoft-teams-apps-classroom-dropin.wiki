@@ -61,12 +61,15 @@ Table below lists the zip packages under /Deployment folder required during appl
 - Sign in to [https://www.office.com/](https://www.office.com/), and then select SharePoint on left navigation bar.
 
 - After navigating to SharePoint, select **Create site.**
+
 [[/Images/DropInDeployment1.png|DropInDeployment1]]
 
 - Select **Team site.**
+
 [[/Images/DropInDeployment2.png|DropInDeployment2]]
 
 - Enter name and description for your site.
+
 [[/Images/DropInDeployment3.png|DropInDeployment3]]
 
 - Select Next.
@@ -104,6 +107,7 @@ _**Note:**_ A new tab/window will open to allow creating new connection keeping 
 - Choose "Connect directly (cloud-services)"to connect to SharePoint online.
 
 - Return to the tab where flow is imported and select the connection you just created.
+
 [[/Images/DropInDeployment7.png|DropInDeployment7]]
 
 - Select Save, this will close the flyout menu.
@@ -125,6 +129,7 @@ _**Note:**_ A new tab/window will open to allow creating new connection keeping 
 - Open the 'Variable - App name' card.
 
 - For Value, enter the name of your app; by default, the name is Classroom Drop-in.
+
 [[/Images/DropInDeployment8.png|DropInDeployment8]]
 
 - Select Save.
@@ -144,6 +149,7 @@ _**Note:**_  _You might receive an error stating that location services are requ
 - Run usually takes 30-40 seconds. Refresh the page until the run status changes from running to Succeeded.
 
 - Navigate to your SharePoint site and verify below SharePoint lists created by clicking on the gear icon in the top right > Site Contents. Please check if there are 6 SharePoint lists created (as shown in below screenshot).
+
 [[/Images/DropInDeployment10.png|DropInDeployment10]]
 
 **Indexing in SharePoint List for better performance**
@@ -153,20 +159,25 @@ Please follow below instructions for Indexing.
 1. Navigate to your SharePoint List (url looks like  https://m365edu748418.sharepoint.com/sites/Classroom_DropIn)
 
 2. Select Schools list and click on List settings (Right hand side of the screen)
+
 [[/Images/DropIn_ListSetting.png|DropIn_ListSetting]]
 
 3. After click on List Setting option it navigate to the setting screen ,Scroll down and select "Indexed Columns"
+
 [[/Images/DropIn_ListS_IndxdCol.png|DropIn_ListS_IndxdCol]]
 
 4. New Screen will open for Creating Indexes
+
 [[/Images/DropIn_CreateIndex.png|DropIn_CreateIndex]]
 
 5. Select Primary column(Title) for Indexing and click on Create button.
+
 [[/Images/DropIn_CreateIndex01.png|DropIn_CreateIndex01]]
 
 6. SharePoint will create index for selected column.
 
 7. There are opton to create up to 20 indexes for each List.
+
 [[/Images/DropIn_MultiIndexedCol.png|DropIn_MultiIndexedCol]]
 
 _**Note:**_ _For every list select **Title** column for Indexing._
@@ -180,8 +191,6 @@ _**Note:**_ _For every list select **Title** column for Indexing._
 ### Modifying the Flow ZIP Package
 
 Select ImportingDatasFlow.zip file - it is available under /Deployment/Flows
-
-
 1. Navigate to your SharePoint site, and open up the List settings for the Schools list
 	a. The URL should look like this: https://m365edu748418.sharepoint.com/sites/TestDrp/_layouts/15/listedit.aspx?List=%7B8af07276-8e0b-4b02-9809-20b2f7afb5a3%7D
 
@@ -235,6 +244,7 @@ Select ImportingDatasFlow.zip file - it is available under /Deployment/Flows
 - Change the **File** with your data Excel
 
 - Change the **table** with your data Excel table(tblSchools) name
+
 [[/Images/DropInDeployment35_1.png|DropInDeployment35_1]]
 
 - Select the trigger "List rows present in a table Timeslot" step card.
@@ -242,12 +252,15 @@ Select ImportingDatasFlow.zip file - it is available under /Deployment/Flows
 - Change the **File** with your data Excel
 
 - Change the **table** with your data Excel table(tblTimeslots) name
+
 [[/Images/DropInDeployment35_2.png|DropInDeployment35_2]]
 
 - Select Save.
 
 _**Note:**_ _If importing fails for some reason,then click on 'Save as a new flow' and fix the connections_
+
 [[/Images/Error1.png|Error1]]
+
 [[/Images/Error2.png|Error2]]
 
 ## Step 5: Import and set up the 'Getting TeamName&Id Flow' Power Automate
@@ -301,16 +314,19 @@ Select GettingTeamName&IdFlow.zip file - it is available under /Deployment/Flows
 - Select the trigger "Set Client Secret" step card.
 
 - Change the **value** with Client Secret previously done during App Registration.
+
 [[/Images/DropInDeployment_Secret.png|DropInDeployment_Secret]]
 
 - Select the trigger "Set Application ID" step card.
 
 - Change the **value** with Client ID previously done during App Registration.
+
 [[/Images/DropInDeployment_Client.png|DropInDeployment_Client]]
 
 - Select the trigger "Set Directory ID" step card.
 
 - Change the **value** with tanent ID previously done during App Registration.
+
 [[/Images/DropInDeployment_tenant.png|DropInDeployment_tenant]]
 
 - Select the trigger "Apply to each" step card.
@@ -373,11 +389,13 @@ Due to some bugs in the import process of a PowerApp with flows tied to it that 
 - Select More commands (...) for the 'Classroom Drop-in' app.
 
 - Select Edit from the context menu.
+
 [[/Images/DropInDeployment12.png|DropInDeployment12]]
 
 - Sign in or create any necessary connections, and then select Allow.
 
 - Go to the data sources in the left pane.
+
 [[/Images/DropInDeployment13.png|DropInDeployment13]]
 
 - Click the "..." to remove existing SharePoint Lists inside the app, because they don't point to your current SharePoint site.
@@ -387,12 +405,15 @@ Due to some bugs in the import process of a PowerApp with flows tied to it that 
 - Add the lists from your own SharePoint site. Start by searching for SharePoint in the search bar.
 
 - Select SharePoint, and then choose a connection.
+
 [[/Images/DropInDeployment15.png|DropInDeployment15]]
 
 - Copy and paste the URL to your SharePoint site in the text field, and then select Connect.
+
 [[/Images/DropInDeployment16.png|DropInDeployment16]]
 
 - Select all the SharePoint Lists and libraries and then select Connect.
+
 [[/Images/DropInDeployment17.png|DropInDeployment17]]
 
 - From the File menu, select Save, and then select Publish.
@@ -410,21 +431,25 @@ This flow is called from within the Classroom Drop-in app.
 - Select the trigger "Set Client Secret" step card.
 
 - Change the **value** with Client Secret previously done during App Registration.
+
 [[/Images/DropInDeployment22.png|DropInDeployment22]]
 
 - Select the trigger "Set Application ID" step card.
 
 - Change the **value** with Client ID previously done during App Registration.
+
 [[/Images/DropInDeployment23.png|DropInDeployment23]]
 
 - Select the trigger "Set Directory ID" step card.
 
 - Change the **value** with tanent ID previously done during App Registration.
+
 [[/Images/DropInDeployment24.png|DropInDeployment24]]
 
 - Select the trigger "Set SPOSiteUrl" step card.
 
 - Change the **value** with SharePoint Site which you have created for this App.
+
 [[/Images/DropInDeployment26.png|DropInDeployment26]]
 
 - Select Save.
@@ -442,21 +467,25 @@ This flow is called from within the Classroom Drop-in app.
 - Select the trigger "Set Client Secret" step card.
 
 - Change the **value** with Client Secret previously done during App Registration.
+
 [[/Images/DropInDeployment22.png|DropInDeployment22]]
 
 - Select the trigger "Set Application ID" step card.
 
 - Change the **value** with Client ID previously done during App Registration.
+
 [[/Images/DropInDeployment23.png|DropInDeployment23]]
 
 - Select the trigger "Set Directory ID" step card.
 
 - Change the **value** with tanent ID previously done during App Registration.
+
 [[/Images/DropInDeployment24.png|DropInDeployment24]]
 
 - Select the trigger "Set SPOSiteUrl" step card.
 
 - Change the **value** with SharePoint Site which you have created for this App.
+
 [[/Images/DropInDeployment26.png|DropInDeployment26]]
 
 - Select Save.
@@ -474,21 +503,25 @@ This flow is called from within the Classroom Drop-in app.
 - Select the trigger "Set Client Secret" step card.
 
 - Change the **value** with Client Secret previously done during App Registration.
+
 [[/Images/DropInDeployment22.png|DropInDeployment22]]
 
 - Select the trigger "Set Application ID" step card.
 
 - Change the **value** with Client ID previously done during App Registration.
+
 [[/Images/DropInDeployment23.png|DropInDeployment23]]
 
 - Select the trigger "Set Directory ID" step card.
 
 - Change the **value** with tanent ID previously done during App Registration.
+
 [[/Images/DropInDeployment24.png|DropInDeployment24]]
 
 - Select the trigger "Set SPOSiteUrl" step card.
 
 - Change the **value** with SharePoint Site which you have created for this App.
+
 [[/Images/DropInDeployment26.png|DropInDeployment26]]
 
 - Select Save.
@@ -513,9 +546,11 @@ Deploying the Classroom Drop-in App to Microsoft Teams is an easy way to promote
 - The Classroom Drop-in app should appear under "My Apps".
 
 - Click the "..." to the right of the app name, then select the "Add to Teams" option.
+
 [[/Images/DropInDeployment36.png|DropInDeployment36]]
 
 - Click Download app.
+
 [[/Images/DropInDeployment37.png|DropInDeployment37]]
 
 - This will download a zip file which can be uploaded to Microsoft Teams in the next step, so save the file to a location you can remember and easily access.
@@ -524,15 +559,18 @@ Deploying the Classroom Drop-in App to Microsoft Teams is an easy way to promote
 
 - Once the app has been downloaded from your Power Apps homepage as a zip file, open Microsoft Teams and navigate to the app store.
 
-- Use the "Upload a custom app" function at the bottom-left. If you don't see Upload a custom app option it may mean that this option is disabled for your organisation. Contact you team's administrator and follow instructions in the "Notes" section below.
+- Use the "Upload a custom app" function at the bottom-left. If you don't see Upload a custom app option it may mean that this option is disabled for your organization. Contact you team's administrator and follow instructions in the "Notes" section below.
+
 [[/Images/DropInDeployment38.png|DropInDeployment38]]
 
 - Click Upload for [Organisation Name].
 
 - Upload the zip file you downloaded from Power Apps in the prior step.
+
 [[/Images/DropInDeployment39.png|DropInDeployment39]]
 
 - Once uploaded, the app appears in the app store.
+
 [[/Images/DropInDeployment40.png|DropInDeployment40]]
 
 ### Pin the app to your personal Microsoft Teams app bar (any Microsoft Teams user)
@@ -542,6 +580,7 @@ Even if your Teams Admin has not taken steps to add this app to the Microsoft Te
 - Click the app from the app store.
 
 - Click on 'Open' .
+
 [[/Images/DropInDeployment41.png|DropInDeployment41]]
 
 - Once the app icon appears on your app bar, right click the icon and select "pin". The app icon will remain on your app bar to provide you easy access, even after you navigate away from the app.
@@ -557,6 +596,7 @@ Even if your Teams Admin has not taken steps to add this app to the Microsoft Te
 - Select the trigger "Set DropInAppUrl" step card.
 
 - Change the **value** with URL (Obtain by opening the PowerApp in Teams (using a web browser)).
+
 [[/Images/DropInDeployment25.png|DropInDeployment25]]
 
 - Select Save.
