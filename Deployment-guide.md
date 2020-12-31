@@ -414,8 +414,6 @@ Due to some bugs in the import process of a PowerApp with flows tied to it that 
 
 - Select all the SharePoint Lists and libraries and then select Connect.
 
-[[/Images/DropInDeployment17.png|DropInDeployment17]]
-
 - From the File menu, select Save, and then select Publish.
 
 ## Step 7: Set up the 'Drop In Flow' Power Automate
