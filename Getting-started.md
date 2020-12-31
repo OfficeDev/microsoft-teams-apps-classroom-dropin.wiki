@@ -16,6 +16,7 @@ In **Timeslot** SharePoint list, user will have to add default time periods
 Like 1, 2, 3 etc. (hours). Only numeric values will be allowed. Values entered in this list will be shown as default time for drop-in time selection.
 
 [[/Images/DropIn_TimeSlot.png|DropIn_TimeSlot]]
+
 **Indexing in SharePoint List for better performance**
 Please follow below instructions for Indexing.
 1. Navigate to your SharePoint List (URL looks like
@@ -70,13 +71,9 @@ To create new classroom drop-in,
 
 [[/Images/DropIn_Success_Schedule.png|DropIn_Success_Schedule]]
 
-[[/Images/DropIn_Suc_FlowNtify.png|DropIn_Suc_FlowNtify]]
-
 8. After successful notification, system leaders can message to dropped-in user or go back to the welcome screen of app.
 
 [[/Images/DropIn_MessTeacher.png|DropIn_MessTeacher]]
-
-[[/Images/DropIn_OpenApp.png|DropIn_OpenApp]]
 
 ## View/Extend/Delete Classroom Drop-ins
 1. Navigate to Classroom Drop-in app.
@@ -181,8 +178,6 @@ Refer for sample (Download the excel file DropIn_ListData.xlsx. it is available 
 - Select the trigger "List rows present in a table School" step card.
 - Change the **File** with your data Excel
 - Change the **table** with your data Excel table(schools) name
-
-[[/Images/DropInDeployment35.png|DropInDeployment35]]
 
 Repeat above step for Teams and Permissions List.
 
