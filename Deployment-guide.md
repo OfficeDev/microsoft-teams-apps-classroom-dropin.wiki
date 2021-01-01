@@ -152,6 +152,15 @@ _**Note:**_  _You might receive an error stating that location services are requ
 
 [[/Images/DropInDeployment10.png|DropInDeployment10]]
 
+_**Note:**_  
+
+1.  _Open 'Active' list and click on 'Expiration' column > Column settings > Edit and turn on the 'Include Time' toggle button._
+
+[[/Images/Active1.png|Active1]]
+[[/Images/Active2.png|Active2]]
+
+2.  _Repeat the same step for 'StartTime' column also.
+
 **Indexing in SharePoint List for better performance**
 
 Please follow below instructions for Indexing.
