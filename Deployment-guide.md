@@ -273,7 +273,21 @@ _**Note:**_ _If importing fails for some reason,then click on 'Save as a new flo
 
 [[/Images/Error2.png|Error2]]
 
-## Step 5: Import and set up the 'Getting TeamName&Id Flow' Power Automate
+To add data to 'Teams' list, either you can manually add data or you can follow Step 5 to add data by running flow (which uses premium connector).
+For manually adding data (to get TeamName and TeamId) follow below steps:
+
+[[/Images/TeamsListId1.png|TeamsListId1]]
+[[/Images/TeamsListId2.png|TeamsListId2]]
+[[/Images/TeamsListId3.png|TeamsListId3]]
+
+The portion of text marked in blue is the TeamId.
+
+After adding TeamName & TeamId, map each team to their respective school ('School' Column) and teacher('Teacher' column) manually_
+
+_**Note:**_ _The below 'GettingTeamName&Id' Flow uses premium connectors._
+
+## Step 5: Import and set up the 'Getting TeamName&Id Flow' Power Automate (Optional)
+
 
 ### Modifying the Flow ZIP Package
 
@@ -345,8 +359,7 @@ Select GettingTeamName&IdFlow.zip file - it is available under /Deployment/Flows
 
 - Select Save.
 
-_**Note:**_  _This flow adds datas to Title(TeamName/Class) and TeamID in 'Teams' list. After running the flow please map each team to their respective school('School' Column) and teacher('Teacher' column) manually_
-
+_**Note:**_  _This flow adds data to Title(TeamName/Class) and TeamID column in 'Teams' list. After running the flow please map each team to their respective school('School' column) and teacher('Teacher' column) manually_
 
 ## Step 6: Import and Set up the Classroom Drop-in
 
