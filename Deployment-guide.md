@@ -1,11 +1,22 @@
+# Deployment guide
+
 Please go through the steps outlined below for a fresh deployment.
+
 **Prerequisites**
+
 To begin, you will need:
-- Azure Active Directory
-- Power Apps Studio
-- Power Automate
-- A valid SharePoint Online license and permission to create lists and store data
-- A copy of the Classroom Drop-in app zip [package](https://github.com/OfficeDev/microsoft-teams-apps-classroom-dropin/archive/main.zip)
+
+- Administrative access to Azure Active Directory
+
+- Power Apps Premium (per App or per User) license assigned to your account (you will be unable to import the Power App without this)
+
+- Power Automate license assigned to your account
+
+- A valid SharePoint Online license assigned to your account, and permission to create lists and store data
+
+- A Microsoft Teams license assigned to your account
+
+- A copy of the Classroom Drop-in app zip [package]
 
 Table below lists the zip packages under /Deployment folder required during application set up:
 
@@ -13,10 +24,11 @@ Table below lists the zip packages under /Deployment folder required during appl
 |--|--|--|
 |Classroom Drop-in App| ClassroomDrop-in.zip |Power Apps zip file for Drop-in app
 |SharePoint List creation flow|CreateDropInSPLists.zip|Creates the lists necessary to hold the data in the app
-|Inserting data from excel to share point Flow | ImportingDatasFlow.zip | Flow for inserting datas from Excel to SharePoint list
-|Team name & Id Flow| GettingTeamName&IdFlow.zip |Flow to get TeamName and TeamIds
+|Inserting data from excel to share point Flow | ImportingDatasFlow.zip | Flow for inserting data from Excel to SharePoint list
 
-## Step 1: Azure AD
+## Step 1: App registration in Azure AD
+
+Registering the application in Azure AD is used to authenticate users and request access to user resources. Permissions are also added here so that Graph API calls functions as expected on behalf of user.
 
 **Group**
 
@@ -36,17 +48,17 @@ Table below lists the zip packages under /Deployment folder required during appl
 
 - Add the following permissions:
 
--Sites.Manage.All
+    -Sites.Manage.All
 
--Sites.ReadWrite.All
+    -Sites.ReadWrite.All
 
--TeamMember.ReadWrite.All
+    -TeamMember.ReadWrite.All
 
--Team.ReadBasic.All
+    -Team.ReadBasic.All
 
--Directory.Read.All
+    -Directory.Read.All
 
--User.Read.All
+    -User.Read.All
 
 - Click Grant admin consent
 
@@ -54,29 +66,45 @@ Table below lists the zip packages under /Deployment folder required during appl
 
 - Create a new client secret and note it’s value.
 
+[[/Images/ClientSecret1.png|ClientSecret1]]
+
+[[/Images/ClientSecret2.png|ClientSecret2]]
+
 - Note the Directory and Application ID from the overview tab.
+
+_**Note:**_  _The above permissions are required to call graph API in order to add/remove users to any team/group._
 
 ## Step 2: Create SharePoint site
 
-- Sign in to [https://www.office.com/](https://www.office.com/), and then select SharePoint on left navigation bar.
+- Create a SPO Team Site (ideally not tied to an O365 Group, using the SPO Admin Center)
 
-- After navigating to SharePoint, select **Create site.**
+_**Note:**_  _Ensure you properly configure the Time Zone._
 
-[[/Images/DropInDeployment1.png|DropInDeployment1]]
+- Select **Create site** by navigating Sites > Active sites > Create
 
-- Select **Team site.**
+[[/Images/SPSiteCreation.png|SPSiteCreation]]
 
-[[/Images/DropInDeployment2.png|DropInDeployment2]]
+- Select **Other options**
+
+[[/Images/SPSiteCreation2.png|SPSiteCreation2]]
 
 - Enter name and description for your site.
-
-[[/Images/DropInDeployment3.png|DropInDeployment3]]
 
 - Select Next.
 
 - Add additional owners for the site (optional).
 
 - Select Finish.
+
+- Note the URL of the new SharePoint site. This will be required for future steps.
+
+- Setup Site Permissions
+
+    a. Add security group(s) of users who will have access to the app to the built-in **Visitors** group (these users will only need read access to most of the site).
+
+    b. Add security group(s) of users who will have access to the app to the built-in **Owners** group.
+
+    c. Remove the built-in **Members** group (to avoid future confusion).
 
 ## Step 3: Create SharePoint Lists
 
@@ -94,7 +122,7 @@ The app uses multiple lists to store its data. You can use the **CreateDropInSPL
 
 - Under Related resources, add a SharePoint connection by selecting the Select during import link
 
-- If you need to create a new SharePoint connection, select **+ Create new** in the **Import setup** pane.
+- If you don’t see a SharePoint connection listed, you will need to create a new SharePoint connection. Select **+ Create new** in the **Import setup** pane.
 
 _**Note:**_ A new tab/window will open to allow creating new connection keeping the existing tab open. Please do not close the existing tab.
 
@@ -124,7 +152,7 @@ _**Note:**_ A new tab/window will open to allow creating new connection keeping 
 
 - Open the 'Variable - Target Site for Lists' step card.
 
-- Under Value, change the URL with your SharePoint site (e.g. [https://contoso.sharepoint.com/sites/DropIn](https://contoso.sharepoint.com/sites/DropIn)).
+- Under Value, change the URL with your SharePoint site that you created earlier.(e.g. [https://contoso.sharepoint.com/sites/DropIn](https://contoso.sharepoint.com/sites/DropIn)).
 
 - Open the 'Variable - App name' card.
 
@@ -152,7 +180,7 @@ _**Note:**_  _You might receive an error stating that location services are requ
 
 [[/Images/DropInDeployment10.png|DropInDeployment10]]
 
-_**Note:**_  
+**Configuring Column Settings**  
 
 1.  _Open 'Active' list and click on 'Expiration' column > Column settings > Edit and turn on the 'Include Time' toggle button._
 
@@ -160,210 +188,40 @@ _**Note:**_
 
 [[/Images/Active2.png|Active2]]
 
-2.  _Repeat the same step for 'StartTime' column also.
+2.  _Repeat the same step for 'StartTime' column also._
 
-**Indexing in SharePoint List for better performance**
+**Permission settings :**
 
-Please follow below instructions for Indexing.
+**'Active' list permission settings**
 
-1. Navigate to your SharePoint List (url looks like  https://m365edu748418.sharepoint.com/sites/Classroom_DropIn)
+i. Select 'Active' list.
 
-2. Select Schools list and click on List settings (Right hand side of the screen)
+ii.	Item-Level Permissions (in Advanced Settings):
 
-[[/Images/DropIn_ListSetting.png|DropIn_ListSetting]]
+[[/Images/ActiveListPermissions1.png|ActiveListPermissions1]]
 
-3. After click on List Setting option it navigate to the setting screen ,Scroll down and select "Indexed Columns"
+iii. List Permissions: Stop Inheriting Permissions, and edit the Visitors group permissions to include Contribute.
 
-[[/Images/DropIn_ListS_IndxdCol.png|DropIn_ListS_IndxdCol]]
+[[/Images/ActiveListPermissions2.png|ActiveListPermissions2]]
 
-4. New Screen will open for Creating Indexes
+**'Log' list permission settings**
 
-[[/Images/DropIn_CreateIndex.png|DropIn_CreateIndex]]
+i. Select 'Log' list.
 
-5. Select Primary column(Title) for Indexing and click on Create button.
+ii. List Permissions: Stop Inheriting Permissions, and remove the Visitors and Members groups from the list permissions (only Owners group should have permissions)
 
-[[/Images/DropIn_CreateIndex01.png|DropIn_CreateIndex01]]
+_**Note:**_
 
-6. SharePoint will create index for selected column.
+1.	Configure all lists to not appear in search results (Advanced Settings in List Settings):
 
-7. There are opton to create up to 20 indexes for each List.
+[[/Images/SearchPermissions.png|SearchPermissions]]
+ 
+2.	Add your logged-in user that is performing the setup to the 'Permissions' list, and set IsAdmin to True. More users can be added at a later time. In 'Permissions' list ,'Title' field is not used but requires information. It can be bogus text for all this solution cares.
 
-[[/Images/DropIn_MultiIndexedCol.png|DropIn_MultiIndexedCol]]
 
-_**Note:**_ _For every list select **Title** column for Indexing._
+_**Note:**_  _If the data in your data source exceeds 500 records,then for better performance you can do indexing in SharePoint lists by following Step-10._ 
 
-**Repeat same process for remaning lists.**
-
-## Step 4: Import and set up the 'ImportingDatas Flow' Power Automate (Optional)
-
-### Create Excel with proper data and save it in OneDrive.(A sample excel is attached in deployment folder Drop-inListDatas.xlsx)
-
-### Modifying the Flow ZIP Package
-
-Select ImportingDatasFlow.zip file - it is available under /Deployment/Flows
-1. Navigate to your SharePoint site, and open up the List settings for the Schools list
-	a. The URL should look like this: https://m365edu748418.sharepoint.com/sites/TestDrp/_layouts/15/listedit.aspx?List=%7B8af07276-8e0b-4b02-9809-20b2f7afb5a3%7D
-
-	b. Note the List GUID, which is the text in between %7B and %7D at the end (in this example that would be 8af07276-8e0b-4b02-9809-20b2f7afb5a3 )
-
-2. Navigate to your SharePoint site, and open up the List settings for the Timeslot list
-	a. The URL should look like this: https://m365edu748418.sharepoint.com/sites/TestDrp/_layouts/15/listedit.aspx?List=%7B8deff760-4871-486c-a5fd-571cdc53eba3%7D
-
-	b. Note the List GUID, which is the text in between %7B and %7D at the end (in this example that would be 8deff760-4871-486c-a5fd-571cdc53eba3 )
-
-3. Open (not extract) the ZIP file
-
-4. Open \Microsoft.Flow\flows\202bc30c-4b52-4a30-83c3-f26cf792b32b\definition.json in a text/code editor.
-
-	a. Find and replace all instances of “https://m365edu748418.sharepoint.com/sites/TestDrp” with the URL of your **SharePoint site**.
-
-	b. Find and replace all instances of “8af07276-8e0b-4b02-9809-20b2f7afb5a3” with the GUID from step 1b above.
-
-	c. Find and replace all instances of “8deff760-4871-486c-a5fd-571cdc53eba3” with the GUID from step 2b above.
-
-	d. Save the definition.json file locally on your computer.
-
-5. Drag and drop the new definition.json file into the \Microsoft.Flow\flows\202bc30c-4b52-4a30-83c3-f26cf792b32b folder, and overwrite the existing one.
-
-	a. Again, DO NOT try to extract and rezip. You must use this drag and drop method to maintain the integrity of the AIP package.
-
-### Import the 'ImportingDatas Flow' Power Automate
-
-- Go to [https://flow.microsoft.com](https://flow.microsoft.com/).
-
-- Select My flows from the left navigation pane.
-
-- Select Import on the command bar.
-
-- Upload the **ImportingDatasFlow.zip** package - this is available under /Deployment/Flows.
-
-- Add a SharePoint connection for the new flow by selecting the Select during import link and completing the form.
-
-- If you need to create a new SharePoint connection, select Create new in the Import setup pane and follow the instructions as before.
-
-### Edit the 'ImportingDatas Flow' Power Automate
-
-- After the import is done, go to My flows and refresh the list of flows.
-
-- Select the newly imported flow, ImportingDatas Flow
-
-- Select Edit on the command bar.
-
-- Select the trigger "List rows present in a table School" step card.
-
-- Change the **File** with your data Excel
-
-- Change the **table** with your data Excel table(tblSchools) name
-
-[[/Images/DropInDeployment35_1.png|DropInDeployment35_1]]
-
-- Select the trigger "List rows present in a table Timeslot" step card.
-
-- Change the **File** with your data Excel
-
-- Change the **table** with your data Excel table(tblTimeslots) name
-
-[[/Images/DropInDeployment35_2.png|DropInDeployment35_2]]
-
-- Select Save.
-
-_**Note:**_ _If importing fails for some reason,then click on 'Save as a new flow' and fix the connections_
-
-[[/Images/Error1.png|Error1]]
-
-[[/Images/Error2.png|Error2]]
-
-To add data to 'Teams' list, either you can manually add data or you can follow Step 5 to add data by running flow (which uses premium connector).
-For manually adding data (to get TeamName and TeamId) follow below steps:
-
-[[/Images/TeamsListId1.png|TeamsListId1]]
-[[/Images/TeamsListId2.png|TeamsListId2]]
-[[/Images/TeamsListId3.png|TeamsListId3]]
-
-The portion of text marked in blue is the TeamId.
-
-After adding TeamName & TeamId, map each team to their respective school ('School' Column) and teacher('Teacher' column) manually_
-
-_**Note:**_ _The below 'GettingTeamName&Id' Flow uses premium connectors._
-
-## Step 5: Import and set up the 'Getting TeamName&Id Flow' Power Automate (Optional)
-
-
-### Modifying the Flow ZIP Package
-
-Select GettingTeamName&IdFlow.zip file - it is available under /Deployment/Flows
-
-1. Navigate to your SharePoint site, and open up the List settings for the Team list
-
-	a. The URL should look like this: https://m365edu748418.sharepoint.com/sites/TestDrp/_layouts/15/listedit.aspx?List=%7Bb2368e6b-a157-4416-8194-220162d34234%7D
-
-	b. Note the List GUID, which is the text in between %7B and %7D at the end (in this example that would be b2368e6b-a157-4416-8194-220162d34234 )
-
-2. Open (not extract) the ZIP file
-
-3. Open \Microsoft.Flow\flows\d552d3b1-f06d-4c99-9b37-cd0f7146d768\definition.json in a text/code editor.
-
-	a. Find and replace all instances of “https://m365edu748418.sharepoint.com/sites/TestDrp” with the URL of your **SharePoint site**.
-
-	b. Find and replace all instances of “b2368e6b-a157-4416-8194-220162d34234” with the GUID from step 1b above.
-
-	c. Save the definition.json file locally on your computer.
-
-4. Drag and drop the new definition.json file into the \Microsoft.Flow\flows\d552d3b1-f06d-4c99-9b37-cd0f7146d768 folder, and overwrite the existing one.
-
-	a. Again, DO NOT try to extract and rezip. You must use this drag and drop method to maintain the integrity of the AIP package.
-
-### Import the 'Getting TeamName&Id Flow' Power Automate
-
-- Go to [https://flow.microsoft.com](https://flow.microsoft.com/).
-
-- Select My flows from the left navigation pane.
-
-- Select Import on the command bar.
-
-- Upload the **GettingTeamName&IdFlow.zip** package - this is available under /Deployment/Flows.
-
-- Add a SharePoint connection for the new flow by selecting the Select during import link and completing the form.
-
-- If you need to create a new SharePoint connection, select Create new in the Import setup pane and follow the instructions as before.
-
-### Edit the 'Getting TeamName&Id Flow' Power Automate
-
-- After the import is done, go to My flows and refresh the list of flows.
-
-- Select the newly imported flow, Drop In Flow
-
-- Select Edit on the command bar.
-
-- Select the trigger "Set Client Secret" step card.
-
-- Change the **value** with Client Secret previously done during App Registration.
-
-[[/Images/DropInDeployment_Secret.png|DropInDeployment_Secret]]
-
-- Select the trigger "Set Application ID" step card.
-
-- Change the **value** with Client ID previously done during App Registration.
-
-[[/Images/DropInDeployment_Client.png|DropInDeployment_Client]]
-
-- Select the trigger "Set Directory ID" step card.
-
-- Change the **value** with tanent ID previously done during App Registration.
-
-[[/Images/DropInDeployment_tenant.png|DropInDeployment_tenant]]
-
-- Select the trigger "Apply to each" step card.
-
-- Under Create item ,change the Site Adress with your SharePoint site Url and List Name to 'Teams' list.
-
-- Select Save.
-
-_**Note:**_  _This flow adds data to Title(TeamName/Class) and TeamID column in 'Teams' list. After running the flow please map each team to their respective school('School' column) and teacher('Teacher' column) manually_
-
-## Step 6: Import and Set up the Classroom Drop-in
-
-After all SharePoint Lists have been created, you can import the app and connect it to your new data sources.
+## Step 4: Import and Set up the Classroom Drop-in
 
 ### Modifying the PowerApps ZIP Package
 
@@ -373,23 +231,23 @@ Due to some bugs in the import process of a PowerApp with flows tied to it that 
 
 1. Navigate to your SharePoint site, and open up the List settings for the Active list
 
-	a. The URL should look like this: https://m365edu748418.sharepoint.com/sites/Classroom_DropIn/_layouts/15/listedit.aspx?List=%7Bc66072b5-953c-453e-8bd3-10d281910b3e%7D
+     a. The URL should look like this: https://m365edu748418.sharepoint.com/sites/Classroom_DropIn/_layouts/15/listedit.aspx?List=%7Bc66072b5-953c-453e-8bd3-10d281910b3e%7D
 
-	b. Note the List GUID, which is the text in between %7B and %7D at the end (in this example that would be c66072b5-953c-453e-8bd3-10d281910b3e
+     b. Note the List GUID. (in this example that would be c66072b5-953c-453e-8bd3-10d281910b3e
 
-2. Open (not extract) the ZIP file
+2. Open (not extract) the ZIP file using Windows File Explorer.
 
 3. Open \Microsoft.Flow\flows\c1839949-7c7a-4e71-b9e1-22a77c2babb5\definition.json in a text/code editor.
 
-	a. Find and replace all instances of “https://m365edu748418.sharepoint.com/sites/Classroom_DropIn” with the URL of your **SharePoint site**.
+     a. Find and replace all instances of “https://m365edu748418.sharepoint.com/sites/Classroom_DropIn” with the URL of your **SharePoint site**.
+ 
+     b. Find and replace all instances of “c66072b5-953c-453e-8bd3-10d281910b3e” with the GUID from step 1b above (the Active list).
 
-	b. Find and replace all instances of “c66072b5-953c-453e-8bd3-10d281910b3e” with the GUID from step 1b above.
+     c. Save the definition.json file locally on your computer.
 
-	c. Save the definition.json file locally on your computer.
+4. Drag and drop the new definition.json file into the \Microsoft.Flow\flows\c1839949-7c7a-4e71-b9e1-22a77c2babb5 folder, and overwrite the existing one (using Windows File Explorer).
 
-4. Drag and drop the new definition.json file into the \Microsoft.Flow\flows\c1839949-7c7a-4e71-b9e1-22a77c2babb5 folder, and overwrite the existing one.
-
-	a. Again, DO NOT try to extract and rezip. You must use this drag and drop method to maintain the integrity of the AIP package.
+   a. Again, DO NOT try to extract and rezip. You must use this drag and drop method to maintain the integrity of the AIP package.
 
 ### Import the app
 
@@ -431,132 +289,19 @@ Due to some bugs in the import process of a PowerApp with flows tied to it that 
 
 [[/Images/DropInDeployment15.png|DropInDeployment15]]
 
-- Copy and paste the URL to your SharePoint site in the text field, and then select Connect.
+- Copy and paste the URL to your SharePoint site in the text field, and then select Connect.You may also see it in the recent sites list.
 
 [[/Images/DropInDeployment16.png|DropInDeployment16]]
 
 - Select all the SharePoint Lists and libraries and then select Connect.
 
+[[/Images/DropInDeployment17.png|DropInDeployment17]]
+
 - From the File menu, select Save, and then select Publish.
 
-## Step 7: Set up the 'Drop In Flow' Power Automate
+- Share the Power App with the appropriate security groups as defined in the Azure AD steps.
 
-This flow is called from within the Classroom Drop-in app.
-
-- Go to [https://flow.microsoft.com](https://flow.microsoft.com/).
-
-- Select My flows from the left navigation pane.
-
-- Select Edit on the command bar.
-
-- Select the trigger "Set Client Secret" step card.
-
-- Change the **value** with Client Secret previously done during App Registration.
-
-[[/Images/DropInDeployment22.png|DropInDeployment22]]
-
-- Select the trigger "Set Application ID" step card.
-
-- Change the **value** with Client ID previously done during App Registration.
-
-[[/Images/DropInDeployment23.png|DropInDeployment23]]
-
-- Select the trigger "Set Directory ID" step card.
-
-- Change the **value** with tanent ID previously done during App Registration.
-
-[[/Images/DropInDeployment24.png|DropInDeployment24]]
-
-- Select the trigger "Set SPOSiteUrl" step card.
-
-- Change the **value** with SharePoint Site which you have created for this App.
-
-[[/Images/DropInDeployment26.png|DropInDeployment26]]
-
-- Select Save.
-
-## Step 8: Set up the 'Drop-in Extend Flow' Power Automate
-
-This flow is called from within the Classroom Drop-in app.
-
-- Go to [https://flow.microsoft.com](https://flow.microsoft.com/).
-
-- Select My flows from the left navigation pane.
-
-- Select Edit on the command bar.
-
-- Select the trigger "Set Client Secret" step card.
-
-- Change the **value** with Client Secret previously done during App Registration.
-
-[[/Images/DropInDeployment22.png|DropInDeployment22]]
-
-- Select the trigger "Set Application ID" step card.
-
-- Change the **value** with Client ID previously done during App Registration.
-
-[[/Images/DropInDeployment23.png|DropInDeployment23]]
-
-- Select the trigger "Set Directory ID" step card.
-
-- Change the **value** with tanent ID previously done during App Registration.
-
-[[/Images/DropInDeployment24.png|DropInDeployment24]]
-
-- Select the trigger "Set SPOSiteUrl" step card.
-
-- Change the **value** with SharePoint Site which you have created for this App.
-
-[[/Images/DropInDeployment26.png|DropInDeployment26]]
-
-- Select Save.
-
-## Step 9: Set up the 'Drop-in Cancel Flow' Power Automate
-
-This flow is called from within the Classroom Drop-in app.
-
-- Go to [https://flow.microsoft.com](https://flow.microsoft.com/).
-
-- Select My flows from the left navigation pane.
-
-- Select Edit on the command bar.
-
-- Select the trigger "Set Client Secret" step card.
-
-- Change the **value** with Client Secret previously done during App Registration.
-
-[[/Images/DropInDeployment22.png|DropInDeployment22]]
-
-- Select the trigger "Set Application ID" step card.
-
-- Change the **value** with Client ID previously done during App Registration.
-
-[[/Images/DropInDeployment23.png|DropInDeployment23]]
-
-- Select the trigger "Set Directory ID" step card.
-
-- Change the **value** with tanent ID previously done during App Registration.
-
-[[/Images/DropInDeployment24.png|DropInDeployment24]]
-
-- Select the trigger "Set SPOSiteUrl" step card.
-
-- Change the **value** with SharePoint Site which you have created for this App.
-
-[[/Images/DropInDeployment26.png|DropInDeployment26]]
-
-- Select Save.
-
-
-## Step 10: Sharing Power Apps
-
-You need to share your Power Apps with relevant users in order to make the apps available to use. For guidance on sharing a canvas app, refer to this [article.](https://docs.microsoft.com/en-us/powerapps/maker/canvas-apps/share-app)
-
-It is important that you share the apps with right users. As an example,
-
-- Classroom Drop-in App can be shared with System leaders (principals, board directors, HoDs), who are responsible for managing Classroom Drop-ins.
-
-## Step 11: Deploying Classroom Drop-in App to Microsoft Teams
+## Step 5: Deploying Classroom Drop-in App to Microsoft Teams (as a personal app)
 
 Deploying the Classroom Drop-in App to Microsoft Teams is an easy way to promote adoption, centralize discussions, and amplify information across the organization. Once you have downloaded the app following the written instructions above, the steps below walk through the process to deploy it to Microsoft Teams.
 
@@ -584,7 +329,7 @@ Deploying the Classroom Drop-in App to Microsoft Teams is an easy way to promote
 
 [[/Images/DropInDeployment38.png|DropInDeployment38]]
 
-- Click Upload for [Organisation Name].
+- Click Upload for [Organization Name].
 
 - Upload the zip file you downloaded from Power Apps in the prior step.
 
@@ -606,13 +351,35 @@ Even if your Teams Admin has not taken steps to add this app to the Microsoft Te
 
 - Once the app icon appears on your app bar, right click the icon and select "pin". The app icon will remain on your app bar to provide you easy access, even after you navigate away from the app.
 
-## Step 12: Updating flows for Deep-linking
+- Once deployed, open the app in Teams using a web browser and note the URL in the address bar. This is the App URL used when configuring Flows later in this guide.
+
+## Step 6:  Set up Flows
 
 - Go to [https://flow.microsoft.com](https://flow.microsoft.com/).
 
 - Select My flows from the left navigation pane.
 
-- Open 'Drop In Flow'
+- Select  'Drop In Flow'.
+
+- Select Edit on the command bar.
+
+- Select the trigger "Set Client Secret" step card.
+
+- Change the **value** with Client Secret previously done during App Registration.
+
+[[/Images/DropInDeployment22.png|DropInDeployment22]]
+
+- Select the trigger "Set Application ID" step card.
+
+- Change the **value** with Client ID previously done during App Registration.
+
+[[/Images/DropInDeployment23.png|DropInDeployment23]]
+
+- Select the trigger "Set Directory ID" step card.
+
+- Change the **value** with tanent ID previously done during App Registration.
+
+[[/Images/DropInDeployment24.png|DropInDeployment24]]
 
 - Select the trigger "Set DropInAppUrl" step card.
 
@@ -620,6 +387,225 @@ Even if your Teams Admin has not taken steps to add this app to the Microsoft Te
 
 [[/Images/DropInDeployment25.png|DropInDeployment25]]
 
+- Select the trigger "Set SPOSiteUrl" step card.
+
+- Change the **value** with SharePoint Site which you have created for this App.
+
+[[/Images/DropInDeployment26.png|DropInDeployment26]]
+
+- Select the trigger "Set TimeZone" step card. (Not present in 'Drop-in Cancel' Flow)
+
+- Change the **value** with proper time zone.
+
+[[/Images/DropInDeployment27.png|DropInDeployment27]]
+
 - Select Save.
 
-- Repeat the above steps for 'Drop-in Extend Flow' and 'Drop-in Cancel Flow'.
+Repeat the same steps for 'Drop-in Extend Flow' & 'Drop-in Cancel Flow'
+
+## Step 7:  Populating data in SharePoint lists
+
+Populate data in the 'Schools', 'Teams', 'Permissions' & 'Timeslot' list manually or you can follow Step-8 & Step-9 to add data in 'Schools,'Timeslot' & 'Teams' list respectively, if the data are huge in number.
+
+_**Note:**_ _For manually adding data (to get TeamName and TeamId) in 'Teams' list follow below steps:_
+
+[[/Images/TeamsListId1.png|TeamsListId1]]
+
+[[/Images/TeamsListId2.png|TeamsListId2]]
+
+[[/Images/TeamsListId3.png|TeamsListId3]]
+
+The portion of text marked in blue is the TeamId.
+
+After adding TeamName & TeamId, map each team to their respective school('School' Column) and teacher('Teacher' column) manually_
+
+## Step 8 (Optional): Adding data to 'Schools' & 'Timeslot' list
+
+### Create Excel with required data and save it in OneDrive.(For reference, a sample excel is attached in deployment folder Drop-inListDatas.xlsx) 
+   
+By running below flow , you will be able to add data in 'Schools' & 'Timeslot' lists.
+
+###  Import and set up the 'ImportingDatas Flow' Power Automate
+
+### Modifying the Flow ZIP Package
+
+Select ImportingDatasFlow.zip file - it is available under /Deployment/Flows
+
+1. Navigate to your SharePoint site, and open up the List settings for the Schools list
+
+	 a. The URL should look like this: https://m365edu748418.sharepoint.com/sites/TestDrp/_layouts/15/listedit.aspx?List=%7B8af07276-8e0b-4b02-9809-20b2f7afb5a3%7D
+
+	 b. Note the List GUID (in this example that would be 8af07276-8e0b-4b02-9809-20b2f7afb5a3 )
+
+2. Navigate to your SharePoint site, and open up the List settings for the Timeslot list
+
+	 a. The URL should look like this: https://m365edu748418.sharepoint.com/sites/TestDrp/_layouts/15/listedit.aspx?List=%7B8deff760-4871-486c-a5fd-571cdc53eba3%7D
+
+	 b. Note the List GUID, which is the text in between %7B and %7D at the end (in this example that would be 8deff760-4871-486c-a5fd-571cdc53eba3 )
+
+3. Open (not extract) the ZIP file
+
+4. Open \Microsoft.Flow\flows\202bc30c-4b52-4a30-83c3-f26cf792b32b\definition.json in a text/code editor.
+
+	 a. Find and replace all instances of “https://m365edu748418.sharepoint.com/sites/TestDrp” with the URL of your **SharePoint site**.
+
+	 b. Find and replace all instances of “8af07276-8e0b-4b02-9809-20b2f7afb5a3” with the GUID from step 1b above.
+
+	 c. Find and replace all instances of “8deff760-4871-486c-a5fd-571cdc53eba3” with the GUID from step 2b above.
+
+	 d. Save the definition.json file locally on your computer.
+
+5. Drag and drop the new definition.json file into the \Microsoft.Flow\flows\202bc30c-4b52-4a30-83c3-f26cf792b32b folder, and overwrite the existing one.
+
+	 a. Again, DO NOT try to extract and rezip. You must use this drag and drop method to maintain the integrity of the AIP package.
+
+### Import the 'ImportingDatas Flow' Power Automate
+
+- Go to [https://flow.microsoft.com](https://flow.microsoft.com/).
+
+- Select My flows from the left navigation pane.
+
+- Select Import on the command bar.
+
+- Upload the **ImportingDatasFlow.zip** package - this is available under /Deployment/Flows.
+
+- Add a SharePoint connection for the new flow by selecting the Select during import link and completing the form.
+
+- If you need to create a new SharePoint connection, select Create new in the Import setup pane and follow the instructions as before.
+
+### Edit the 'ImportingDatas Flow' Power Automate
+
+- After the import is done, go to My flows and refresh the list of flows.
+
+- Select the newly imported flow, ImportingDatas Flow
+
+- Select Edit on the command bar.
+
+- Select the trigger "List rows present in a table School" step card.
+
+- Change the **File** with your data Excel
+
+- Change the **table** with your data Excel table(tblSchools) name
+
+[[/Images/DropInDeployment35_1.png|DropInDeployment35_1]]
+
+- Select the trigger "List rows present in a table Timeslot" step card.
+
+- Change the **File** with your data Excel
+
+- Change the **table** with your data Excel table(tblTimeslots) name
+
+[[/Images/DropInDeployment35_2.png|DropInDeployment35_2]]
+
+- Select Save.
+
+_**Note:**_ _If importing fails for some reason, then click on 'Save as a new flow' and fix the connections_
+
+[[/Images/Error1.png|Error1]]
+
+[[/Images/Error2.png|Error2]]
+
+## Step 9 (Optional): Adding data to 'Teams' list 
+
+For adding data(TeamName and TeamId) to 'Teams' list by **PowerShell Script**, follow below steps:  
+
+1. Open PowerShell Command Prompt as Administrator & run the below script.
+  	
+_**Note:**_  _ This script will create the TeamsData.csv file with TeamName and TeamID in c:\temp Path.It Prompts for login, login with valid credentials._
+
+    Install-Module -Name MicrosoftTeams -Repository PSGallery
+
+    Connect-MicrosoftTeams
+
+    $AllTeamsInOrg = (Get-Team).GroupID
+
+    $TeamList = @()
+
+    Write-Output "This may take a little bit of time... Please sit back & relax!"
+
+    Write-Host ""
+
+    Foreach ($Team in $AllTeamsInOrg)
+    {       
+    $TeamGUID = $Team.ToString()
+    $TeamName = (Get-Team | ?{$_.GroupID -eq $Team}).DisplayName
+    $TeamList = $TeamList + [PSCustomObject]@{TeamName = $TeamName; TeamObjectID = $TeamGUID}
+    }
+
+    #######
+
+    $TestPath = test-path -path 'c:\temp'
+
+    if ($TestPath -ne $true) {New-Item -ItemType directory -Path 'c:\temp' | Out-Null
+
+    write-Host  'Creating directory to write file to c:\temp. Your file is uploaded as TeamsData.csv'}
+
+    else {Write-Host "Your file has been uploaded to c:\temp as 'TeamsData.csv'"}
+
+    $TeamList | export-csv c:\temp\TeamsData.csv -NoTypeInformation
+
+2. After successful run of above script please run the below script as well to add data obtained in TeamsData.csv file to 'Teams' SharePoint list(If you want, you can filter out the data present in the file and keep only required data). It also prompts for login, login with valid credentials.
+
+_**Note:**_  _ Please replace SiteUrl with yours Site URL._
+ 
+    Install-Module SharepointPNPPowershellOnline
+ 
+    $SiteUrl = "https://m365edu748418.sharepoint.com/sites/TestDrp"
+
+    $ListName = "Teams"
+
+    $CSVPath = "c:\temp\TeamsData.csv"
+
+    $CSVData = Import-CsV -Path $CSVPath
+
+    Connect-PnPOnline $SiteUrl -UseWebLogin
+
+    ForEach ($Row in $CSVData)
+    {
+    Write-Host "Adding Contact $($Row.FirstName)"
+    Add-PnPListItem -List $ListName -Values @{"Title" = $($Row.TeamName);
+    "TeamID" = $($Row.TeamObjectID);
+    };
+    }
+
+4. After sucessful run of above script, data will get inserted into 'Teams' List.
+
+[[/Images/DropIn_PowerShell_06.png|DropIn_PowerShell_06]] 
+
+_**Note:**_  _This script adds data to Title(TeamName/Class) and TeamID column in 'Teams' list. After running the flow please map each team to their respective school('School' Column) and teacher('Teacher' column) manually_
+
+## Step 10 (Optional): Indexing SharePoint lists
+
+Adding an index to a list column increases performance when using filters. You can add indexes on up to 20 columns on a list. While you can add up to 20 indexes per list, it's recommended you add indexes to only to the most commonly used columns and on those columns which you are using to filter data both in views as well as using the column headers. Indexes add overhead to the data so use them only where they make sense to be used.
+
+Please follow below instructions for Indexing.
+
+1. Navigate to your SharePoint Site.  (url looks like  https://m365edu748418.sharepoint.com/sites/Classroom_DropIn)
+
+2. Click on Site Contents on the left bar.
+
+3. Hover over the 'Active' list and click the three dots (“Show Actions”), then select “Settings”.
+
+[[/Images/Indexing1.png|Indexing1]]
+
+4. Scroll down and select "Indexed Columns".
+
+[[/Images/Indexing2.png|Indexing2]]
+
+5. Click “Create a new index”
+
+[[/Images/Indexing3.png|Indexing3]]
+
+6. For “Primary Column”, select your “Title” column, and click Create.
+
+[[/Images/Indexing4.png|Indexing4]]
+
+[[/Images/Indexing5.png|Indexing5]]
+
+**Repeat steps 3-6 for remaining lists:**
+ 
+- Log
+- Permissions
+- Schools
+- Teams
+- Timeslot

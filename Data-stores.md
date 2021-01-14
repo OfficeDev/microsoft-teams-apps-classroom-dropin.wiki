@@ -1,10 +1,12 @@
 
+#  Data stores
+
 The app uses the following data stores:
 ## SharePoint Lists
 
 1. **Schools** : This list stores name of all the schools.
 
-|Name of Column|Type|Comment
+|Name of Column|Type|Comment	
 |--|--|--|
 |School | Single line of text | Name of school|                                                                          
 
@@ -45,9 +47,9 @@ The app uses the following data stores:
 |TeamUrl| Single line of text |Url of the team in which user is dropped in
 |StartTime|Date and Time|Start time for drop in
 |ExtensionComments|Multiple lines of text| Comment added by admin during extension of drop in
+|IsOwner|Yes/No| Flag to check whether user is added as owner or member
 
-
-5.**Log** : This list stores activities of drop-ins i.e start/end/extend/cancel etc.
+5. **Log** : This list stores activities of drop-ins i.e start/end/extend/cancel etc.
  
 | Name of Column | Type  | Comment
 |--|--|--|
