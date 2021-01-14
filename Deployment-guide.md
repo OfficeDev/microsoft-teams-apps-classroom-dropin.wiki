@@ -1,5 +1,3 @@
-# Deployment guide
-
 Please go through the steps outlined below for a fresh deployment.
 
 **Prerequisites**
