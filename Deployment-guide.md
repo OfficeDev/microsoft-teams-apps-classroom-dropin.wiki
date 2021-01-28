@@ -14,7 +14,7 @@ To begin, you will need:
 
 - A Microsoft Teams license assigned to your account
 
-- A copy of the Classroom Drop-in app zip [package]
+- A copy of the Classroom Drop-in app zip [package](https://github.com/OfficeDev/microsoft-teams-apps-classroom-dropin/archive/main.zip)
 
 Table below lists the zip packages under /Deployment folder required during application set up:
 
