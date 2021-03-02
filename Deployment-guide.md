@@ -46,17 +46,23 @@ Registering the application in Azure AD is used to authenticate users and reques
 
 - Add the following permissions:
 
-    -Sites.Manage.All
+    - Sites.Manage.All
 
-    -Sites.ReadWrite.All
+    - Sites.ReadWrite.All
 
-    -TeamMember.ReadWrite.All
+    - TeamMember.ReadWrite.All
 
-    -Team.ReadBasic.All
+    - Team.ReadBasic.All
 
-    -Directory.Read.All
+    - Directory.Read.All
 
-    -User.Read.All
+    - User.Read.All
+
+    - GroupMember.ReadWrite.All
+
+    - Group.ReadWrite.All
+
+    - Directory.ReadWrite.All
 
 - Click Grant admin consent
 
