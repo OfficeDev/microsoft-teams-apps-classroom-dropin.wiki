@@ -241,7 +241,7 @@ Due to some bugs in the import process of a PowerApp with flows tied to it that 
 
 2. Open (not extract) the ZIP file using Windows File Explorer.
 
-3. Open \Microsoft.Flow\flows\ad589a5b-5568-45dc-958b-06a430e32829\definition.json in a text/code editor.
+3. Open \Microsoft.Flow\flows\c1839949-7c7a-4e71-b9e1-22a77c2babb5\definition.json in a text/code editor.
 
      a. Find and replace all instances of “https://m365edu748418.sharepoint.com/sites/Classroom_DropIn” with the URL of your **SharePoint site**.
  
@@ -249,7 +249,7 @@ Due to some bugs in the import process of a PowerApp with flows tied to it that 
 
      c. Save the definition.json file locally on your computer.
 
-4. Drag and drop the new definition.json file into the \Microsoft.Flow\flows\ad589a5b-5568-45dc-958b-06a430e32829 folder, and overwrite the existing one (using Windows File Explorer).
+4. Drag and drop the new definition.json file into the \Microsoft.Flow\flows\c1839949-7c7a-4e71-b9e1-22a77c2babb5 folder, and overwrite the existing one (using Windows File Explorer).
 
    a. Again, DO NOT try to extract and rezip. You must use this drag and drop method to maintain the integrity of the AIP package.
 
